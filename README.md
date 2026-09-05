@@ -2,19 +2,31 @@
 
 A Flutter app for comparing imperial fractional measurements and finding nearby values.
 
+## Architecture
+
+This project is client-only.
+All measurement logic runs locally in the Flutter app (mobile and web).
+There is no backend API and no backend application server.
+
 ## Getting Started
 
-### Start the web server
+### Run in a browser device
 
 From the project root, run:
 
 ```bash
-flutter run -d web-server --web-port 3000
+flutter run -d chrome
 ```
 
-Then open http://localhost:3000 in your browser.
+If you have multiple browser targets, list available devices first:
 
-### Stop the web server
+```bash
+flutter devices
+```
+
+Then run with your preferred browser device id (for example `chrome`).
+
+### Stop the app
 
 If the app is running in the foreground, press:
 
@@ -22,31 +34,9 @@ If the app is running in the foreground, press:
 Ctrl+C
 ```
 
-If you started it in the background, stop it with:
-
-```bash
-pkill -f "flutter run -d web-server --web-port 3000"
-```
-
 ### Useful commands
 
 ```bash
 flutter analyze
 flutter test
-```
-
-```bash
-Use this command in the terminal:
-lsof -i :8647
-
-Then kill the process it shows with:
-kill <PID>
-
-If you want a one-liner:
-lsof -ti :8647 | xargs kill
-
-If that does not work, use:
-kill -9 $(lsof -t -i :8647)
-
- flutter run -d web-server --web-port 8647
 ```

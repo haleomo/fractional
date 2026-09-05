@@ -49,6 +49,30 @@ class _MeasureSelectionPageState extends State<MeasureSelectionPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: Colors.green.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.green.withValues(alpha: 0.35)),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.offline_bolt, color: Colors.green, size: 18),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Client-only mode: all calculations run locally in this app. No backend server is used.',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Colors.green.shade900,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
               Text(
                 'Pick a measurement and compare the neighboring fractions.',
                 textAlign: TextAlign.center,
@@ -223,7 +247,8 @@ class _NeighborTable extends StatelessWidget {
             child: DataTable(
               columns: const [
                 DataColumn(label: Text('Offset')),
-                DataColumn(label: Text('Imperial')),
+                DataColumn(label: Text('Imperial\nFractions')),
+                DataColumn(label: Text('Imperial\nDecimal')),
                 DataColumn(label: Text('Metric (mm)')),
               ],
               rows: rows
@@ -232,6 +257,7 @@ class _NeighborTable extends StatelessWidget {
                       cells: [
                         DataCell(Text(row.label)),
                         DataCell(Text(formatInches(row.value))),
+                        DataCell(Text(row.value.toStringAsFixed(4))),
                         DataCell(Text(formatMillimeters(row.value))),
                       ],
                     ),
